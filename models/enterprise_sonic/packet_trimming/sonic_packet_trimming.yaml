@@ -1,0 +1,65 @@
+---
+GENERATOR_VERSION: '1.0'
+NETWORK_OS: sonic
+RESOURCE: packet_trimming
+COPYRIGHT: Copyright 2026 Dell Inc. or its subsidiaries. All Rights Reserved.
+DOCUMENTATION: |
+    module: sonic_packet_trimming
+    version_added: "4.2.0"
+    notes:
+      - Tested against Enterprise SONiC Distribution by Dell Technologies.
+      - Supports C(check_mode).
+      - Packet trimming must be supported by the platform; otherwise the device rejects the configuration.
+      - Packets are trimmed only on queues whose buffer profile has its packet discard action set to C(trim)
+        (see the I(packet_discard_action) option of M(dellemc.enterprise_sonic.sonic_qos_buffer)).
+      - The C(from-tc) DSCP value and the C(dynamic) queue index are accepted only when the platform supports
+        the corresponding resolution mode.
+    short_description: Manage global packet trimming configuration on SONiC
+    description:
+      - This module provides configuration management of the global packet trimming
+        parameters for devices running SONiC.
+    author: "Haemanthi Sree K R (@haemanthisree)"
+    options:
+      config:
+        description:
+          - Global packet trimming configuration.
+        type: dict
+        suboptions:
+          size:
+            description:
+              - Size in bytes to which an eligible packet is trimmed.
+              - The range is from 0 to 4294967295.
+            type: int
+          dscp_value:
+            description:
+              - DSCP value assigned to a packet after trimming.
+              - Specify a value from 0 to 63, or C(from-tc) to derive the DSCP value from I(tc_value)
+                through the TC to DSCP map of the egress port.
+            type: str
+          tc_value:
+            description:
+              - Traffic class used to derive the DSCP value of a trimmed packet when I(dscp_value) is C(from-tc).
+              - The range is from 0 to 255.
+            type: int
+          queue_index:
+            description:
+              - Queue used to transmit a packet after trimming.
+              - Specify a value from 0 to 255, or C(dynamic) to map the queue from the DSCP value of the trimmed packet.
+            type: str
+      state:
+        description:
+          - The state of the configuration after module completion.
+          - C(merged) - Merges provided packet trimming configuration with on-device configuration.
+          - C(replaced) - Replaces on-device packet trimming configuration with the provided configuration.
+          - C(overridden) - Overrides on-device packet trimming configuration with the provided configuration.
+          - C(deleted) - Deletes on-device packet trimming configuration. Without I(config) all of it is deleted;
+            otherwise the specified attributes are deleted when their value matches the configured value.
+        type: str
+        choices: ['merged', 'deleted', 'replaced', 'overridden']
+        default: merged
+EXAMPLES:
+  - deleted_example_01.txt
+  - deleted_example_02.txt
+  - merged_example_01.txt
+  - overridden_example_01.txt
+  - replaced_example_01.txt

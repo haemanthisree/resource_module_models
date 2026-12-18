@@ -1,0 +1,18 @@
+# Using "deleted" state
+#
+# Before state:
+# -------------
+#
+# sonic# show running-configuration | grep switch-trimming
+# switch-trimming dscp 10
+
+- name: Delete all packet trimming configuration
+  dellemc.enterprise_sonic.sonic_packet_trimming:
+    config:
+    state: deleted
+
+# After state:
+# ------------
+#
+# sonic# show running-configuration | grep switch-trimming
+# sonic#

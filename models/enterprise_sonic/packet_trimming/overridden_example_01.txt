@@ -1,0 +1,22 @@
+# Using "overridden" state
+#
+# Before state:
+# -------------
+#
+# sonic# show running-configuration | grep switch-trimming
+# switch-trimming size 128
+# switch-trimming dscp from-tc
+# switch-trimming tc 3
+# switch-trimming queue dynamic
+
+- name: Override packet trimming configuration
+  dellemc.enterprise_sonic.sonic_packet_trimming:
+    config:
+      dscp_value: '20'
+    state: overridden
+
+# After state:
+# ------------
+#
+# sonic# show running-configuration | grep switch-trimming
+# switch-trimming dscp 20

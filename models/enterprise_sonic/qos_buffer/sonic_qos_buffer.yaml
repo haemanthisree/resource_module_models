@@ -82,6 +82,15 @@ DOCUMENTATION: |
                   - Range 46080-8388608
                   - Configurable for ingress lossless pool
                 type: int
+              packet_discard_action:
+                description:
+                  - Action taken on a packet that cannot be admitted to the shared buffer.
+                  - C(trim) enables packet trimming on the queues that use the profile; the trimming
+                    parameters are configured with M(dellemc.enterprise_sonic.sonic_packet_trimming).
+                  - Packet trimming must be supported by the platform.
+                type: str
+                choices: ['drop', 'trim']
+                version_added: 4.2.0
       state:
         description:
           - The state of the configuration after module completion

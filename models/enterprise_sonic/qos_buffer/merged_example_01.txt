@@ -28,6 +28,7 @@
             pool: egress_lossy_pool
             size: 90
             static_threshold: 30
+            packet_discard_action: trim
       state: merged
 
 # After state:
@@ -38,4 +39,4 @@
 # buffer pool ingress_lossless_pool shared-headroom-size 3500000
 # buffer profile profile1 ingress_lossless_pool 45 static-threshold 25 pause pause-threshold 55000
 # buffer profile profile2 egress_lossy_pool 85 dynamic-threshold -2
-# buffer profile profile3 egress_lossless_pool 90 static-threshold 30
+# buffer profile profile3 egress_lossless_pool 90 static-threshold 30 packet-discard-action trim
